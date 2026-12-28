@@ -1,7 +1,8 @@
 # Day 1 — in progress
 
-- Latest commit `5e3ec6a`. The working tree adds the four page routes, a fallback page, room-code entry and automated tests. The room and demo pages are placeholders.
+- Latest commit `3a7bc87` includes the navigation and room-code preview. The room and demo pages are placeholders.
 - Node v24.15.0 loaded both shared modules. Assertions passed for version 1 and all five room limits.
-- Lint and production build passed. Vitest passed 7 tests with `vitest run --dir tests`. Playwright passed 5 Chromium tests with `playwright test e2e` and `PLAYWRIGHT_TEST_BASE_URL` set to the temporary local Vite preview.
+- Lint, production build and 7 Vitest tests passed. With temporary settings from the README, Wrangler bundled the starter in a dry run. Six Playwright checks passed locally. Four API checks returned HTTP 500 because the Worker has no fetch handler yet.
 - The five tested paths showed no horizontal overflow or page errors at 320, 390 and 1440 CSS pixels in Chromium. Physical devices and the public origin remain untested.
-- Next, add the Worker and health endpoint. Run the browser suite against the local Worker before the deployment dry run.
+- The developer confirmed Workers Free and a workers.dev subdomain. The original Wrangler login lacks Worker write access. No deployment yet.
+- Next, configure Wrangler and Worker TypeScript, implement the health endpoint and verify publishing access. Rerun the full suite and dry run with the project settings before publishing. Record baseline usage, deployment ID and physical phone results.

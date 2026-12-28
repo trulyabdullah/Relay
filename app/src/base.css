@@ -59,3 +59,52 @@ a {
   color: var(--muted);
   font-size: clamp(1.125rem, 4vw, 1.5rem);
 }
+
+.intro nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.intro a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.intro nav a {
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+.intro nav a:hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.intro label {
+  display: block;
+  font-weight: 600;
+}
+
+.intro input {
+  display: block;
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  width: min(100%, 20rem);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+}
+
+.intro output {
+  display: block;
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}

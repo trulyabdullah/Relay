@@ -23,14 +23,14 @@ test("direct browser navigation to the API still returns JSON", async ({ page })
 test("an unknown API path returns a JSON error", async ({ request }) => {
 	const response = await request.get("/api/health/unknown");
 	checkJson(response, 404);
-	expect(await response.json()).toHaveProperty("error");
+	expect(await response.json()).toEqual({ error: "Not found" });
 });
 
 test("health rejects POST and advertises the allowed method", async ({ request }) => {
 	const response = await request.post("/api/health");
 	checkJson(response, 405);
 	expect(response.headers()["allow"]).toBe("GET");
-	expect(await response.json()).toHaveProperty("error");
+	expect(await response.json()).toEqual({ error: "Method not allowed" });
 });
 
 test("a deep link loads React with the static security headers", async ({ page }) => {
